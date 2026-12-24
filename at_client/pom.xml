@@ -58,11 +58,21 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <ATSIGN_KEYS_DIR>${project.build.directory}/test-keys/</ATSIGN_KEYS_DIR>
+          </systemPropertyVariables>
+        </configuration>
       </plugin>
 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <ATSIGN_KEYS_DIR>${project.build.directory}/test-keys/</ATSIGN_KEYS_DIR>
+          </systemPropertyVariables>
+        </configuration>
       </plugin>
 
       <plugin>

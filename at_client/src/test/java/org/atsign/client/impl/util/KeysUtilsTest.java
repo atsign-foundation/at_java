@@ -109,6 +109,15 @@ public class KeysUtilsTest {
   }
 
   @Test
+  public void testsRunWithAKeysDirectoryOutsideTheHomeDirectorysAtsignFolder() {
+    Path homeAtsignFolder = Path.of(System.getProperty("user.home"), ".atsign").toAbsolutePath().normalize();
+    Path keysDirectory = Path.of(KeysUtils.expectedKeysFilesLocation).toAbsolutePath().normalize();
+
+    assertFalse(keysDirectory.startsWith(homeAtsignFolder),
+                "the tests write keys files, so the build sets ATSIGN_KEYS_DIR for them; got " + keysDirectory);
+  }
+
+  @Test
   public void savedKeysFileIsTheLegacyFlatShape(@TempDir Path dir) throws Exception {
     File file = dir.resolve("keys.atKeys").toFile();
 
