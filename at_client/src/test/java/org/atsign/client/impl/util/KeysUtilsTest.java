@@ -22,6 +22,7 @@ import org.atsign.client.api.AtKeys;
 import org.atsign.client.api.AtSign;
 import org.atsign.client.impl.exceptions.AtClientConfigException;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -30,6 +31,15 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class KeysUtilsTest {
 
   AtSign testAtSign = createAtSign("@testSaveKeysFile");
+
+  @BeforeAll
+  public static void keysDirectoryIsTheBuildsOwn() {
+    Path keysDirectory = Path.of(KeysUtils.expectedKeysFilesLocation).toAbsolutePath().normalize();
+
+    assertTrue(keysDirectory.endsWith(Path.of("target", "test-keys")),
+               "these tests write keys files: run them through Maven, or with the ATSIGN_KEYS_DIR system property"
+                   + " set to target/test-keys; the keys directory is " + keysDirectory);
+  }
 
   @AfterEach
   public void tearDown() throws IOException {
@@ -106,15 +116,6 @@ public class KeysUtilsTest {
     // Then the keys are loaded successfully from the legacy location
     AtKeys loadedKeys = KeysUtils.loadKeys(testAtSign);
     assertContentsMatch(keys, loadedKeys);
-  }
-
-  @Test
-  public void testsRunWithAKeysDirectoryOutsideTheHomeDirectorysAtsignFolder() {
-    Path homeAtsignFolder = Path.of(System.getProperty("user.home"), ".atsign").toAbsolutePath().normalize();
-    Path keysDirectory = Path.of(KeysUtils.expectedKeysFilesLocation).toAbsolutePath().normalize();
-
-    assertFalse(keysDirectory.startsWith(homeAtsignFolder),
-                "the tests write keys files, so the build sets ATSIGN_KEYS_DIR for them; got " + keysDirectory);
   }
 
   @Test
